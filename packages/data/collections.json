@@ -1,0 +1,60 @@
+{
+  "collections": [
+    {
+      "slug": "algorithms-foundations",
+      "title": "Algorithms Foundations",
+      "series": "Field Guides",
+      "group": "DSA",
+      "description": "Foundational references for sorting and searching, drawn from the interactive DSA notes bibliography.",
+      "ids": [
+        "binary-search-algorithm-wikipedia",
+        "linear-search-wikipedia",
+        "bubble-sort-wikipedia",
+        "heapsort-wikipedia",
+        "insertion-sort-wikipedia",
+        "merge-sort-wikipedia",
+        "quicksort-wikipedia",
+        "selection-sort-wikipedia",
+        "big-o-notation-wikipedia",
+        "mit-6006-introduction-to-algorithms-mit-opencourseware",
+        "algorithms-4th-edition-sedgewick-wayne-algs4",
+        "introduction-to-algorithms-clrs-mit-press",
+        "the-algorithm-design-manual-skiena-algorist"
+      ],
+      "sources": []
+    },
+    {
+      "slug": "data-structures-foundations",
+      "title": "Data Structures Foundations",
+      "series": "Field Guides",
+      "group": "DSA",
+      "description": "Foundational references for data structures, drawn from the interactive DSA notes bibliography.",
+      "ids": [
+        "array-data-structure-wikipedia",
+        "linked-list-wikipedia",
+        "queue-abstract-data-type-wikipedia",
+        "stack-abstract-data-type-wikipedia",
+        "hash-table-wikipedia",
+        "trie-wikipedia",
+        "segment-tree-wikipedia",
+        "fenwick-tree-wikipedia",
+        "disjoint-set-data-structure-wikipedia",
+        "suffix-array-wikipedia",
+        "mit-6006-introduction-to-algorithms-mit-opencourseware",
+        "algorithms-4th-edition-sedgewick-wayne-algs4",
+        "introduction-to-algorithms-clrs-mit-press",
+        "the-algorithm-design-manual-skiena-algorist"
+      ],
+      "sources": []
+    },
+    {
+      "slug": "visualisations-and-practice",
+      "title": "Visualisations and Practice",
+      "series": "Field Guides",
+      "group": "DSA",
+      "description": "Interactive visualisations and implementation-oriented references for algorithms and data structures.",
+      "ids": ["visualgo", "cp-algorithms"],
+      "sources": []
+    }
+  ]
+}

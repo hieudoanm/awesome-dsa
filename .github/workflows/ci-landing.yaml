@@ -1,0 +1,116 @@
+name: CI / Landing
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: ['master']
+    paths:
+      - 'packages/landing/**'
+      - '.github/workflows/ci-landing.yaml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
+      - 'package.json'
+      - 'packages/data/**'
+      - 'assets/**'
+  pull_request:
+    paths:
+      - 'packages/landing/**'
+      - '.github/workflows/ci-landing.yaml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
+      - 'package.json'
+      - 'packages/data/**'
+      - 'assets/**'
+  workflow_dispatch:
+
+concurrency:
+  group:
+    ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  landing-build:
+    name: Landing - Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: node
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Validate data
+        run: pnpm --filter @awesome-dsa/data validate
+      - name: Regenerate exports and check freshness
+        run: |
+          pnpm --filter @awesome-dsa/data export:json
+          pnpm --filter @awesome-dsa/data export:sqlite
+          pnpm --filter @awesome-dsa/data export:readme
+          git diff --exit-code -- README.md packages/landing/src/data/resources.json packages/landing/public/data packages/landing/public/llms.txt
+      - name: Lint Awesome README
+        run: pnpm lint:awesome
+
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Test landing with coverage
+        run: pnpm --filter @awesome-dsa/landing test:coverage
+      - name: Build
+        run: pnpm build
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: packages/landing/out
+
+  landing-e2e:
+    name: Landing - E2E
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: node
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        working-directory: packages/landing
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run e2e tests
+        working-directory: packages/landing
+        run: pnpm run test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: playwright-report
+          path: packages/landing/playwright-report
+          retention-days: 7
+
+  landing-deploy:
+    name: Landing - Deploy
+    needs: [landing-build, landing-e2e]
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5.0.1
