@@ -61,3 +61,45 @@ test('404 page for unknown routes', async ({ page }) => {
 
   await expect(page.getByText('404')).toBeVisible();
 });
+
+test('roadmap renders the dependency graph and tracks progress', async ({
+  page,
+}) => {
+  await page.goto('/roadmap/');
+
+  await expect(
+    page.getByRole('heading', { name: 'The DSA Roadmap', level: 1 })
+  ).toBeVisible();
+
+  // every column header is present
+  for (const stage of ['Foundations', 'Basic structures', 'Advanced structures']) {
+    await expect(page.getByText(stage, { exact: true })).toBeVisible();
+  }
+
+  // nodes are clickable and open the detail panel
+  await page.getByTestId('roadmap-node-array').click();
+  await expect(page.getByTestId('node-detail')).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: /Theory: Array/ })
+  ).toBeVisible();
+
+  // progress marking updates the counter and persists across reloads
+  await page.getByTestId('mark-done').click();
+  await expect(page.getByTestId('roadmap-progress')).toContainText('1 /');
+  await page.reload();
+  await expect(page.getByTestId('roadmap-node-array')).toHaveAttribute(
+    'data-status',
+    'done'
+  );
+
+  // theory links route into the interactive tree
+  await page.getByTestId('roadmap-node-array').click();
+  await page.getByRole('link', { name: /Theory: Array/ }).click();
+  await expect(page).toHaveURL(/\/games\/engineering\/array\//);
+});
+
+test('navbar exposes the roadmap', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Roadmap' }).first().click();
+  await expect(page).toHaveURL(/\/roadmap\//);
+});

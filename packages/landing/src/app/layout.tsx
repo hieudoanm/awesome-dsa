@@ -108,6 +108,7 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
           name="Awesome DSA"
           logoSrc={LOGO}
           links={[
+            { label: 'Roadmap', href: '/roadmap' },
             { label: 'Collections', href: '/collections' },
             { label: 'Games', href: '/games/engineering' },
           ]}

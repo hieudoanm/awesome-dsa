@@ -96,6 +96,15 @@ const Home: FC = () => {
             <HeroSearch />
           </Reveal>
         </div>
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <Link href="/roadmap" className="btn btn-primary btn-sm">
+            Follow the roadmap
+            <PiArrowRight aria-hidden="true" />
+          </Link>
+          <Link href="/games/engineering" className="btn btn-ghost btn-sm">
+            Browse visualisers
+          </Link>
+        </div>
         <dl className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm">
           {[
             [`${items.length}`, 'resources'],

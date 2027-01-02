@@ -20,6 +20,7 @@ const interactiveUrls = [
 const sitemap = (): MetadataRoute.Sitemap => [
   { url: `${SITE_URL}`, changeFrequency: 'weekly', priority: 1 },
 
+  { url: `${SITE_URL}roadmap`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${SITE_URL}collections`, changeFrequency: 'monthly', priority: 0.7 },
   ...[...new Set(interactiveUrls)].map((url) => ({
     url,
