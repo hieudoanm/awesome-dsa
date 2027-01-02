@@ -70,7 +70,12 @@ export const probeCount = (
   const frames = binary
     ? recordBinarySearch(input, target)
     : recordLinearSearch(input, target);
-  return frames.filter(
-    (f) => f.note.includes('Index') || f.note.includes('not the target')
-  ).length;
+  if (binary) {
+    const halvings = frames.filter((f) =>
+      f.note.includes('halve the window')
+    ).length;
+    const hit = frames.some((f) => f.note.includes('found at index'));
+    return halvings + (hit ? 1 : 0);
+  }
+  return frames.filter((f) => f.note.includes('Index')).length;
 };

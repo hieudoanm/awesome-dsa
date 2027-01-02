@@ -84,3 +84,18 @@ describe('recordBinarySearch', () => {
     );
   });
 });
+
+describe('probeCount', () => {
+  it('counts one probe per linear step', async () => {
+    const { probeCount } = await import('../searches');
+    expect(probeCount(SORTED, 91, false)).toBe(SORTED.length);
+    expect(probeCount(SORTED, 2, false)).toBe(1);
+  });
+
+  it('counts logarithmic probes for binary search', async () => {
+    const { probeCount } = await import('../searches');
+    const count = probeCount(SORTED, 91, true);
+    expect(count).toBeLessThanOrEqual(Math.ceil(Math.log2(SORTED.length)) + 1);
+    expect(count).toBeGreaterThan(0);
+  });
+});

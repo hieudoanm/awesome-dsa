@@ -27,6 +27,19 @@ describe('collections/[slug] page', () => {
     expect(html).toContain('Field Guides');
     expect(html).toContain('resources · curated');
   });
+  it('renders every collection, covering sources blocks', async () => {
+    const mod = await import('../page');
+    const params = await mod.generateStaticParams();
+    for (const param of params) {
+      const props = {
+        params: Promise.resolve(param),
+        searchParams: Promise.resolve({}),
+      };
+      const result = await (mod.default as (p: unknown) => unknown)(props);
+      const html = renderToStaticMarkup(result as ReactElement);
+      expect(html.length).toBeGreaterThan(0);
+    }
+  });
   it('generates metadata', async () => {
     const mod = await import('../page');
     const params = await mod.generateStaticParams();

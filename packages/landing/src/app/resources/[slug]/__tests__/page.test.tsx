@@ -25,6 +25,22 @@ describe('resources/[slug] page', () => {
     const html = renderToStaticMarkup(result as ReactElement);
     expect(html.length).toBeGreaterThan(0);
   });
+  it('renders every exported resource, including social links', async () => {
+    const mod = await import('../page');
+    const params = await mod.generateStaticParams();
+    let withSocials = 0;
+    for (const param of params) {
+      const props = {
+        params: Promise.resolve(param),
+        searchParams: Promise.resolve({}),
+      };
+      const result = await (mod.default as (p: unknown) => unknown)(props);
+      const html = renderToStaticMarkup(result as ReactElement);
+      expect(html.length).toBeGreaterThan(0);
+      if (html.includes('on GitHub')) withSocials += 1;
+    }
+    expect(withSocials).toBeGreaterThan(0);
+  });
   it('generates metadata', async () => {
     const mod = await import('../page');
     const params = await mod.generateStaticParams();

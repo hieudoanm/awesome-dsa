@@ -1,6 +1,6 @@
 # Awesome DSA
 
-> A curated, machine-readable directory of data-structures and algorithms references — encyclopedia entries, courses, textbooks, interactive visualisations and foundational reading across sorting, searching and the core data structures. 25 resources in 7 categories, maintained as open data.
+> A curated, machine-readable directory of data-structures and algorithms references — encyclopedia entries, courses, textbooks, interactive visualisations and foundational reading across sorting, searching and the core data structures. 42 resources in 8 categories, maintained as open data.
 
 - Repository: https://github.com/hieudoanm/awesome-dsa
 - Site: https://hieudoanm.github.io/awesome-dsa/

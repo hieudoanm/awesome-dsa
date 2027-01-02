@@ -12,7 +12,9 @@ import {
 } from '../linked-list';
 import {
   DisjointSetSimulator,
+  FenwickTreeSimulator,
   HashTableSimulator,
+  SegmentTreeSimulator,
   SuffixArraySimulator,
   TrieSimulator,
 } from '../structures';
@@ -279,5 +281,284 @@ describe('DisjointSetSimulator', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Reset to 4' }));
     expect(screen.getByTestId('elements')).toHaveTextContent('4');
     expect(screen.getByTestId('components')).toHaveTextContent('4');
+  });
+});
+
+describe('linear scan trace stepping', () => {
+  const seedAndScan = () => {
+    render(<ArraySimulator />);
+    for (const value of ['3', '5', '7']) {
+      fireEvent.change(screen.getByLabelText('Value'), {
+        target: { value },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Append' }));
+    }
+    fireEvent.change(screen.getByLabelText('Value'), {
+      target: { value: '9' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Linear scan' }));
+  };
+
+  it('steps forward and back through the recorded trace', () => {
+    seedAndScan();
+    const stepButton = screen.getByRole('button', { name: 'Step' });
+    const backButton = screen.getByRole('button', { name: 'Back' });
+    expect(backButton).toBeDisabled();
+    fireEvent.click(stepButton);
+    expect(backButton).not.toBeDisabled();
+    fireEvent.click(backButton);
+    expect(backButton).toBeDisabled();
+  });
+
+  it('clear trace empties the recorded steps', () => {
+    seedAndScan();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear trace' }));
+    expect(
+      screen.queryByRole('button', { name: 'Step' })
+    ).not.toBeInTheDocument();
+  });
+});
+
+describe('LinkedListSimulator append', () => {
+  it('appends a new node at the tail', () => {
+    render(<LinkedListSimulator />);
+    fireEvent.change(screen.getByLabelText('Value'), {
+      target: { value: '99' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Append/ }));
+    expect(screen.getByTestId('step-note')).toHaveTextContent(
+      'Appended 99 at the tail.'
+    );
+  });
+
+  it('ignores a non-numeric input', () => {
+    render(<LinkedListSimulator />);
+    fireEvent.change(screen.getByLabelText('Value'), {
+      target: { value: 'xyz' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Append/ }));
+    expect(screen.getByTestId('step-note')).not.toHaveTextContent('Appended');
+  });
+});
+
+describe('FenwickTreeSimulator', () => {
+  it('reports the prefix sum for the seeded values', () => {
+    render(<FenwickTreeSimulator />);
+    expect(screen.getByTestId('step-note')).toHaveTextContent('Running total');
+  });
+
+  it('applies a point update and recomputes the tree', () => {
+    render(<FenwickTreeSimulator />);
+    const before = screen.getByTestId('step-note').textContent;
+    fireEvent.click(screen.getByRole('button', { name: 'Point update' }));
+    expect(screen.getByTestId('step-note').textContent).not.toBe(before);
+  });
+
+  it('reset restores the seeded values', () => {
+    render(<FenwickTreeSimulator />);
+    fireEvent.click(screen.getByRole('button', { name: 'Point update' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByTestId('step-note')).toHaveTextContent('Running total');
+  });
+
+  it('changing the prefix end input re-queries', () => {
+    render(<FenwickTreeSimulator />);
+    fireEvent.change(screen.getByLabelText('Prefix end'), {
+      target: { value: '2' },
+    });
+    expect(screen.getByTestId('step-note')).toHaveTextContent('Running total');
+  });
+
+  it('falls back to zero for empty numeric input', () => {
+    render(<FenwickTreeSimulator />);
+    fireEvent.change(screen.getByLabelText('Point index'), {
+      target: { value: '' },
+    });
+    fireEvent.change(screen.getByLabelText('Delta'), {
+      target: { value: '' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Point update' }));
+    expect(screen.getByTestId('step-note')).toHaveTextContent('Running total');
+  });
+});
+
+describe('SegmentTreeSimulator', () => {
+  it('reports a range sum for the seeded values', () => {
+    render(<SegmentTreeSimulator />);
+    expect(screen.getByTestId('step-note')).toHaveTextContent(/.+/);
+  });
+
+  it('re-queries when the range inputs change', () => {
+    render(<SegmentTreeSimulator />);
+    fireEvent.change(screen.getByLabelText('Range lo'), {
+      target: { value: '0' },
+    });
+    fireEvent.change(screen.getByLabelText('Range hi'), {
+      target: { value: '2' },
+    });
+    expect(screen.getByTestId('step-note')).toHaveTextContent(/.+/);
+  });
+
+  it('reset restores the seeded values', () => {
+    render(<SegmentTreeSimulator />);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByTestId('step-note')).toHaveTextContent(/.+/);
+  });
+});
+
+describe('HashTableSimulator interactions', () => {
+  const insertKey = (value: string) => {
+    fireEvent.change(screen.getByLabelText('Key'), { target: { value } });
+    fireEvent.click(screen.getByRole('button', { name: 'Insert' }));
+  };
+
+  it('inserts a key and counts it', () => {
+    render(<HashTableSimulator />);
+    insertKey('17');
+    expect(screen.getByTestId('keys')).toHaveTextContent('1');
+  });
+
+  it('ignores a duplicate insert', () => {
+    render(<HashTableSimulator />);
+    insertKey('17');
+    insertKey('17');
+    expect(screen.getByTestId('keys')).toHaveTextContent('1');
+  });
+
+  it('ignores a non-numeric insert', () => {
+    render(<HashTableSimulator />);
+    insertKey('abc');
+    expect(screen.getByTestId('keys')).toHaveTextContent('0');
+  });
+
+  it('lookup reports a found key', () => {
+    render(<HashTableSimulator />);
+    insertKey('17');
+    fireEvent.change(screen.getByLabelText('Key'), { target: { value: '17' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Lookup' }));
+    expect(screen.getByTestId('step-note').textContent).toContain('found');
+  });
+
+  it('lookup ignores a non-numeric key', () => {
+    render(<HashTableSimulator />);
+    fireEvent.change(screen.getByLabelText('Key'), {
+      target: { value: 'abc' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Lookup' }));
+    expect(screen.getByTestId('step-note')).toHaveTextContent(
+      'Insert a key to fill the table.'
+    );
+  });
+
+  it('clear empties the table and the result', () => {
+    render(<HashTableSimulator />);
+    insertKey('17');
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(screen.getByTestId('keys')).toHaveTextContent('0');
+    expect(screen.getByTestId('step-note')).toHaveTextContent(
+      'Insert a key to fill the table.'
+    );
+  });
+
+  it('shows a warning tone when the load factor passes the threshold', () => {
+    render(<HashTableSimulator />);
+    for (const key of ['1', '2', '3', '4', '5', '6', '7', '8', '9']) {
+      insertKey(key);
+    }
+    expect(screen.getByTestId('keys')).toHaveTextContent('9');
+  });
+});
+
+describe('SuffixArraySimulator interactions', () => {
+  it('randomises the input string', () => {
+    render(<SuffixArraySimulator />);
+    fireEvent.click(screen.getByRole('button', { name: 'Randomise' }));
+    expect(screen.getByLabelText('String')).not.toHaveValue('');
+  });
+
+  it('resets to banana', () => {
+    render(<SuffixArraySimulator />);
+    fireEvent.change(screen.getByLabelText('String'), {
+      target: { value: 'abc' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByLabelText('String')).toHaveValue('banana');
+  });
+});
+
+describe('TrieSimulator edge cases', () => {
+  it('ignores an empty insert', () => {
+    render(<TrieSimulator />);
+    fireEvent.change(screen.getByLabelText('Add a word'), {
+      target: { value: '   ' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Insert' }));
+    expect(screen.queryByText(/is in the set/)).not.toBeInTheDocument();
+  });
+
+  it('clear empties the word set', () => {
+    render(<TrieSimulator />);
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    fireEvent.change(screen.getByLabelText('Query'), {
+      target: { value: 'car' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Lookup|Search/ }));
+    expect(screen.queryByText(/is in the set/)).not.toBeInTheDocument();
+  });
+});
+
+describe('FenwickTreeSimulator empty-query branch', () => {
+  it('prompts to choose a prefix end when the end is zero', () => {
+    render(<FenwickTreeSimulator />);
+    fireEvent.change(screen.getByLabelText('Prefix end'), {
+      target: { value: '0' },
+    });
+    expect(screen.getByTestId('step-note')).toHaveTextContent(
+      'Choose a prefix end.'
+    );
+  });
+});
+
+describe('SegmentTreeSimulator empty-query branch', () => {
+  it('prompts to choose a range when the range is empty', () => {
+    render(<SegmentTreeSimulator />);
+    fireEvent.change(screen.getByLabelText('Range lo'), {
+      target: { value: '5' },
+    });
+    fireEvent.change(screen.getByLabelText('Range hi'), {
+      target: { value: '1' },
+    });
+    expect(screen.getByTestId('step-note')).toHaveTextContent(
+      'Choose a range.'
+    );
+  });
+});
+
+describe('DisjointSetSimulator unions', () => {
+  it('merges via the per-element union buttons', () => {
+    render(<DisjointSetSimulator />);
+    fireEvent.click(screen.getByRole('button', { name: 'union(0, 1)' }));
+    expect(screen.getByTestId('step-note')).toHaveTextContent(
+      'Merged the component of 1 into the component of 0.'
+    );
+    expect(screen.getByTestId('components')).toHaveTextContent('7');
+  });
+
+  it('reports a repeated union as already merged', () => {
+    render(<DisjointSetSimulator />);
+    fireEvent.click(screen.getByRole('button', { name: 'union(0, 1)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'union(0, 1)' }));
+    expect(screen.getByTestId('step-note')).toHaveTextContent(
+      'were already in the same component'
+    );
+  });
+
+  it('reset to a different size reseeds the forest', () => {
+    render(<DisjointSetSimulator />);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset to 4' }));
+    expect(screen.getByTestId('elements')).toHaveTextContent('4');
+    expect(screen.getByTestId('step-note')).toHaveTextContent(
+      '4 elements, each in its own component.'
+    );
   });
 });

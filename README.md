@@ -1,6 +1,6 @@
 # Awesome DSA [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-![resources](https://img.shields.io/badge/resources-25-2dd4bf) ![categories](https://img.shields.io/badge/categories-7-7c6cf0) [![Contributors](https://img.shields.io/github/contributors/hieudoanm/awesome-dsa)](https://github.com/hieudoanm/awesome-dsa/graphs/contributors) [![Stars](https://img.shields.io/github/stars/hieudoanm/awesome-dsa?style=flat)](https://github.com/hieudoanm/awesome-dsa)
+![resources](https://img.shields.io/badge/resources-42-2dd4bf) ![categories](https://img.shields.io/badge/categories-8-7c6cf0) [![Contributors](https://img.shields.io/github/contributors/hieudoanm/awesome-dsa)](https://github.com/hieudoanm/awesome-dsa/graphs/contributors) [![Stars](https://img.shields.io/github/stars/hieudoanm/awesome-dsa?style=flat)](https://github.com/hieudoanm/awesome-dsa)
 
 ![Awesome DSA — interactive data structures and algorithms, with a structured resource directory](assets/branding/svg/og.svg)
 
@@ -17,6 +17,7 @@ The repository also contains the interactive Awesome DSA learning app: theory no
 - [Algorithms](#algorithms)
 - [Courses](#courses)
 - [Data Structures](#data-structures)
+- [Practice](#practice)
 - [Searching](#searching)
 - [Sorting](#sorting)
 - [Textbooks](#textbooks)
@@ -26,7 +27,7 @@ The repository also contains the interactive Awesome DSA learning app: theory no
 
 ## Overview
 
-Awesome DSA combines two complementary artifacts. **The directory** contains 25 curated external references, maintained as structured data in `packages/data/resources.csv` and rendered as a searchable static site. **The interactive app** contains 18 Markdown-authored theory topics and their companion visualisers in `packages/landing`.
+Awesome DSA combines two complementary artifacts. **The directory** contains 42 curated external references, maintained as structured data in `packages/data/resources.csv` and rendered as a searchable static site. **The interactive app** contains 18 Markdown-authored theory topics and their companion visualisers in `packages/landing`.
 
 The catalogue covers sorting, searching, data structures, complexity theory, and the textbooks, courses and visualisations that teach them. [Collections](https://hieudoanm.github.io/awesome-dsa/collections) group foundational reading by field. The same canonical data powers CSV, JSON and SQLite exports, making the project reusable as a dataset rather than only readable as a list.
 
@@ -34,19 +35,20 @@ The catalogue covers sorting, searching, data structures, complexity theory, and
 
 |                  |              |                       |                   |
 | ---------------- | ------------ | --------------------- | ----------------- |
-| **25** resources | **7** fields | **3** reference types | **3** collections |
+| **42** resources | **8** fields | **4** reference types | **3** collections |
 
 ## Explore categories
 
 | Field           | Resources |
 | --------------- | --------: |
-| Algorithms      |         1 |
-| Courses         |         2 |
-| Data Structures |        10 |
+| Algorithms      |         6 |
+| Courses         |         5 |
+| Data Structures |        11 |
+| Practice        |         3 |
 | Searching       |         2 |
 | Sorting         |         6 |
-| Textbooks       |         2 |
-| Visualisations  |         2 |
+| Textbooks       |         5 |
+| Visualisations  |         4 |
 
 ## Resource directory
 
@@ -57,6 +59,14 @@ The full catalogue below is generated from `packages/data/resources.csv`. The [w
 ### Encyclopedia
 
 - [Big O notation (Wikipedia)](https://en.wikipedia.org/wiki/Big_O_notation) - How asymptotic growth classes are defined, and why constants and lower-order terms drop out. Reference for every complexity claim in the notes.
+- [Recursion (computer science) (Wikipedia)](https://en.wikipedia.org/wiki/Recursion_(computer_science)) - Self-similar decomposition, base cases, and the call-stack mechanics behind divide and conquer. Reference for Recursion.
+- [Dynamic programming (Wikipedia)](https://en.wikipedia.org/wiki/Dynamic_programming) - Overlapping subproblems and optimal substructure; memoisation versus tabulation. Reference for Dynamic Programming.
+- [Greedy algorithm (Wikipedia)](https://en.wikipedia.org/wiki/Greedy_algorithm) - Locally optimal choices, exchange arguments, and when greed stays optimal. Reference for Greedy Algorithms.
+
+### Reference
+
+- [Big-O Cheat Sheet](https://www.bigocheatsheet.com/) - Time and space complexity reference tables for common data structures and sorting algorithms.
+- [The Algorithms](https://the-algorithms.com/) - Open-source algorithm and data-structure implementations in over a dozen languages, community maintained.
 
 ## Courses
 
@@ -64,6 +74,12 @@ The full catalogue below is generated from `packages/data/resources.csv`. The [w
 
 - [MIT 6.006 — Introduction to Algorithms (MIT OpenCourseWare)](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/) - Lecture notes covering asymptotics, sorting lower bounds, and hash-based lookup. Reference across the algorithm notes.
 - [Algorithms, 4th Edition — Sedgewick & Wayne (algs4)](https://algs4.cs.princeton.edu/home/) - The Princeton algorithms course companion site: chapters, code and lecture slides for sorting, searching and data structures. Reference for Hash Tables.
+- [MIT 6.046 — Design and Analysis of Algorithms (MIT OpenCourseWare)](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/) - The follow-up to 6.006: amortisation, network flow, and NP-completeness with full lecture notes.
+- [Algorithms Part I — Princeton (Coursera)](https://www.coursera.org/learn/algorithms-part1) - Sedgewick and Wayne's video course covering union-find, sorting, priority queues and symbol tables.
+
+### Reference
+
+- [USACO Guide](https://usaco.guide/) - A free, dependency-ordered competitive-programming curriculum — the closest published analogue to this roadmap's structure.
 
 ## Data Structures
 
@@ -79,6 +95,15 @@ The full catalogue below is generated from `packages/data/resources.csv`. The [w
 - [Fenwick tree (Wikipedia)](https://en.wikipedia.org/wiki/Fenwick_tree) - Lowbit block decomposition and the shared update/query walk. Reference for Fenwick Trees.
 - [Disjoint-set data structure (Wikipedia)](https://en.wikipedia.org/wiki/Disjoint-set_data_structure) - Union by rank, path compression, and the inverse Ackermann bound. Reference for Disjoint Set.
 - [Suffix array (Wikipedia)](https://en.wikipedia.org/wiki/Suffix_array) - Sorted suffixes built by doubling, powering substring and repeated-pattern queries. Reference for Suffix Arrays.
+- [Graph (abstract data type) (Wikipedia)](https://en.wikipedia.org/wiki/Graph_(abstract_data_type)) - Vertices, edges, adjacency representations, and the traversals that built on queues and stacks. Reference for Graphs.
+
+## Practice
+
+### Platform
+
+- [LeetCode](https://leetcode.com) - The largest library of data-structures-and-algorithms interview problems with online judging and editorial solutions.
+- [Codeforces](https://codeforces.com) - Competitive programming contests and a problem archive spanning the full difficulty range of algorithmic technique.
+- [CSES Problem Set](https://cses.fi/problemset/) - The canonical competitive-programming problem set — sorting, searching, and data-structure problems ordered by technique.
 
 ## Searching
 
@@ -104,6 +129,9 @@ The full catalogue below is generated from `packages/data/resources.csv`. The [w
 
 - [Introduction to Algorithms — Cormen, Leiserson, Rivest & Stein (MIT Press)](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/) - CLRS, the standard algorithms textbook: rigorous treatment of sorting, data structures and analysis.
 - [The Algorithm Design Manual — Skiena (algorist)](https://www.algorist.com/) - Practical algorithm design with a catalogue of problem-solving techniques and war stories.
+- [Algorithms — Jeff Erickson](https://jeffe.cs.illinois.edu/teaching/algorithms/) - Free, rigorous textbook from UIUC covering recursion, dynamic programming and graphs, with lecture notes and homework.
+- [Competitive Programmer's Handbook — Antti Laaksonen](https://cses.fi/book/book.pdf) - A compact free handbook covering the exact core of this roadmap: sorting, data structures, and algorithm design for contests.
+- [The Art of Computer Programming — Knuth](https://www-cs-faculty.stanford.edu/~knuth/taocp.html) - Knuth's multi-volume magnum opus; volumes 1 and 3 are the deepest treatments of fundamental data structures and sorting ever written.
 
 ## Visualisations
 
@@ -111,6 +139,8 @@ The full catalogue below is generated from `packages/data/resources.csv`. The [w
 
 - [VisuAlgo](https://visualgo.net/en) - Animated visualisations of sorting, searching and data-structure operations, built as a teaching aid at NUS.
 - [CP-Algorithms](https://cp-algorithms.com/) - Community-maintained translations of e-maxx: concise algorithm and data-structure write-ups with competitive-programming implementations.
+- [Algorithm Visualizer](https://algorithm-visualizer.org/) - Interactive code-driven visualisations of algorithms with step-through playback, open source on GitHub.
+- [Data Structure Visualizations — David Galles (USFCA)](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html) - The classic Java-applet-era visualisations of trees, heaps, hashing and sorting used in courses worldwide.
 
 ---
 
